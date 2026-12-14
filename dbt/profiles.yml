@@ -1,0 +1,32 @@
+﻿# ============================================================
+# DBT PROFILE - BigQuery Connection
+# Configure via variáveis de ambiente antes de rodar o dbt.
+# ============================================================
+
+igaming_pipeline:
+  target: dev
+
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: igaming_bronze
+      threads: 4
+      timeout_seconds: 300
+      location: "{{ env_var('GCP_LOCATION', 'southamerica-east1') }}"
+      priority: interactive
+      retries: 1
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+
+    prod:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: igaming_bronze
+      threads: 8
+      timeout_seconds: 600
+      location: "{{ env_var('GCP_LOCATION', 'southamerica-east1') }}"
+      priority: batch
+      retries: 3
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"

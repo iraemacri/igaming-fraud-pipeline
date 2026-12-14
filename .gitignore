@@ -1,0 +1,20 @@
+﻿# Ambiente
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Credenciais e materiais proprietários (NUNCA versionar)
+case-tecnico-grupo-otg-*.json
+*.pdf
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Airflow runtime
+airflow/logs/
+airflow.db
+airflow.cfg
+webserver_config.py

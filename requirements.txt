@@ -1,0 +1,10 @@
+﻿# Core GCP (usado por scripts/*.py)
+google-cloud-bigquery>=3.25.0,<4.0.0
+google-auth>=2.29.0,<3.0.0
+
+# Airflow (imports em airflow/dags/dag_ingestao_igaming.py)
+apache-airflow>=2.9.0,<3.0.0
+apache-airflow-providers-google>=10.20.0,<12.0.0
+
+# dbt (projeto dbt/ com adapter BigQuery)
+dbt-bigquery>=1.8.0,<2.0.0
